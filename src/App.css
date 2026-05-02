@@ -1,0 +1,398 @@
+/* --- 1. Variables & Global Resets --- */
+:root {
+  --primary: #6d28d9; /* Fintech Purple */
+  --primary-hover: #5b21b6;
+  --primary-soft: #f5f3ff;
+  --success: #10b981; /* Green (Income) */
+  --danger: #ef4444; /* Red (Expense) */
+  --bg-app: #f1f5f9;
+  --bg-sidebar: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #f1f5f9;
+  --sidebar-w: 280px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  font-family: "Inter", -apple-system, sans-serif;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* --- 2. Layout Shell --- */
+.dashboard-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* --- 3. Sidebar Styling --- */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-sidebar);
+  border-right: 1px solid #eeeeee;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  padding: 0 20px 30px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+/* Account Switcher Dropdown */
+.account-switcher-container {
+  position: relative;
+  padding: 0 20px 25px 20px;
+}
+
+.account-selector-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 10px 15px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.account-icon {
+  background: var(--primary);
+  color: white;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+}
+
+.account-selector-btn span {
+  flex: 1;
+  text-align: left;
+}
+.account-selector-btn .rotate {
+  transform: rotate(180deg);
+  transition: 0.2s;
+}
+
+.account-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  right: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.dropdown-item:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Nav Links */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px;
+}
+.nav-label {
+  padding-left: 15px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.nav-item:hover {
+  background: #f3f4f6;
+  color: #000;
+}
+.nav-item.active {
+  background: #f3f4f6;
+  color: var(--primary);
+  font-weight: 700;
+}
+.sidebar-divider {
+  border: 0;
+  border-top: 1px solid #f3f4f6;
+  margin: 20px 0;
+}
+.app-version {
+  margin-top: auto;
+  padding: 20px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* --- 4. Main Content Area --- */
+.main-area {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+.top-bar h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+/* Stats Grid */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid #f1f5f9;
+  box-shadow: var(--shadow-sm);
+}
+
+.balance-card {
+  background: var(--primary);
+  color: white;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.balance-card h2 {
+  font-size: 2.2rem;
+  margin: 5px 0;
+}
+.amt-income {
+  color: var(--success);
+  font-weight: 800;
+}
+.amt-expense {
+  color: var(--danger);
+  font-weight: 800;
+}
+
+/* Split View */
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Desktop Table */
+.trans-list-desktop {
+  width: 100%;
+  border-collapse: collapse;
+}
+.trans-list-desktop tr {
+  border-bottom: 1px solid #f8fafc;
+}
+.trans-list-desktop td {
+  padding: 16px 10px;
+}
+.icon-box {
+  width: 44px;
+  height: 44px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- 5. Category Manager Tabs --- */
+.category-tabs {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+}
+
+.category-tabs button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+}
+
+.category-tabs button.tab-active {
+  color: white;
+}
+.category-tabs button.tab-active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: white;
+}
+
+.category-item-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 20px;
+}
+
+/* --- 6. Modals & Popups --- */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.form-modal {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  animation: slideIn 0.3s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 25px;
+}
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group select {
+  padding: 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+}
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+.btn-save {
+  width: calc(100% - 50px);
+  margin: 0 25px 25px;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inner-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 40px;
+  z-index: 2000;
+}
+
+.btn-add {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
